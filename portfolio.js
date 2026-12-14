@@ -4,10 +4,16 @@ const projects=catalog.filter(p=>p.visible!==false && (p.cover || p.images?.leng
 const cards=$('.cards'), count=projects.filter(p=>!p.study).length;
 cards.classList.toggle('pairs',count===2||count===4);
 cards.classList.toggle('single',count===1);
+const coverDescriptions={
+ '41.webp':'Lucky, a retro service robot with slot machine eyes',
+ '14.webp':'Stylized city environment in the mobile game Courier Guy',
+ '49.webp':'Medieval collection of 3D weapons and shields',
+ 'S10.webp':'Steampunk mechanical props with weathered metal surfaces'
+};
 projects.forEach((p,i)=>{
  const b=document.createElement('button'),pic=document.createElement('picture'),im=document.createElement('img');
  const name=document.createElement('strong'),category=document.createElement('span');
- im.src=p.cover||p.images[0];im.loading='lazy';im.alt='';im.style.objectPosition=p.position||'center';
+ im.src=p.cover||p.images[0];im.loading='lazy';im.alt=p.coverAlt||coverDescriptions[p.cover]||p.title;b.setAttribute('aria-label',[p.title,p.category].filter(Boolean).join(' '));im.style.objectPosition=p.position||'center';
  name.textContent=p.title;category.textContent=p.category||'';
  pic.append(im);b.append(pic,name,category);b.onclick=()=>openProject(i);if(p.study){
  const strip=document.createElement('div');
@@ -20,7 +26,7 @@ const featured=Math.max(0,projects.findIndex(p=>p.featured));
 const f=projects[featured];
 if(f){
  const hero=$('.orbit img');
- hero.src=f.hero||f.cover||f.images[0];hero.alt=f.title;
+ hero.src=f.hero||f.cover||f.images[0];hero.alt=f.heroAlt||(f.hero==='lucky.webp'?hero.alt:f.title);
  $('.orbit').setAttribute('aria-label','Explore '+f.title);
  $('.base button').textContent=[f.title,f.year].filter(Boolean).join(', ');
  document.querySelectorAll('[data-feature]').forEach(b=>b.onclick=()=>openProject(featured))
